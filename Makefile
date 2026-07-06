@@ -1,30 +1,65 @@
-.PHONY: install sync update lint format test run clean
+.PHONY: install
 
 install:
 	uv sync
 
-sync:
-	uv sync
+.PHONY: up
 
-update:
-	uv lock --upgrade
-	uv sync
+up:
+	docker compose up -d
+
+.PHONY: down
+
+down:
+	docker compose down
+
+.PHONY: build
+
+build:
+	docker compose build
+
+.PHONY: rebuild
+
+rebuild:
+	docker compose down
+	docker compose up -d --build
+
+.PHONY: logs
+
+logs:
+	docker compose logs -f
+
+.PHONY: shell
+
+shell:
+	docker compose exec api bash
+
+.PHONY: api
+
+api:
+	uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+.PHONY: lint
 
 lint:
 	uv run ruff check .
 
+.PHONY: format
+
 format:
 	uv run black .
+
+.PHONY: test
 
 test:
 	uv run pytest
 
-run:
-	uv run uvicorn app.main:app --reload
+.PHONY: health
 
-clean:
-	rm -rf .pytest_cache
-	rm -rf .ruff_cache
-	rm -rf .mypy_cache
-	find . -type d -name "__pycache__" -exec rm -rf {} +
-	find . -type f -name "*.pyc" -delete
+health:
+	bash scripts/health.sh
+
+.PHONY: reset
+
+reset:
+	bash scripts/reset.sh
