@@ -1,0 +1,159 @@
+[project]
+name = "ai-training"
+version = "0.1.0"
+description = "Bootcamp IA Agentique (2 jours) - Développement d'un agent IA autonome avec FastAPI, LangGraph, Ollama, Qdrant et Tavily."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+
+authors = [
+    { name = "Alimou Diallo - Santou AI Lab" }
+]
+
+keywords = [
+    "ai",
+    "agentic-ai",
+    "langchain",
+    "langgraph",
+    "rag",
+    "fastapi",
+    "ollama",
+    "qdrant",
+    "tavily",
+    "bootcamp",
+    "conakry",
+    "guinea"
+]
+
+dependencies = [
+    # API
+    "fastapi>=0.116.1",
+    "uvicorn[standard]>=0.35.0",
+
+    # AI
+    "langchain>=0.3.27",
+    "langgraph>=0.6.5",
+    "langchain-community>=0.3.27",
+    "langchain-ollama>=0.3.6",
+    "langchain-qdrant>=0.2.0",
+    "langchain-text-splitters>=0.3.9",
+
+    # Vector Database
+    "qdrant-client>=1.15.1",
+
+    # Embeddings
+    "sentence-transformers>=5.1.0",
+
+    # Web Search
+    "tavily-python>=0.7.11",
+
+    # Documents
+    "pypdf>=6.0.0",
+    "beautifulsoup4>=4.13.4",
+
+    # Configuration
+    "python-dotenv>=1.1.1",
+    "pydantic>=2.11.7",
+    "pydantic-settings>=2.10.1",
+
+    # Upload
+    "python-multipart>=0.0.20",
+
+    # HTTP
+    "httpx>=0.28.1",
+
+    # Logging
+    "loguru>=0.7.3",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "ruff>=0.12.8",
+    "mypy>=1.17.1",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.1.0",
+    "pytest-cov>=6.2.1",
+]
+
+###########################################################
+# Build
+###########################################################
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+###########################################################
+# Hatch
+###########################################################
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "app",
+    "README.md",
+    "LICENSE",
+]
+
+###########################################################
+# Black
+###########################################################
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+###########################################################
+# Ruff
+###########################################################
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+
+###########################################################
+# Pytest
+###########################################################
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
+
+###########################################################
+# Coverage
+###########################################################
+
+[tool.coverage.run]
+source = ["app"]
+
+###########################################################
+# MyPy
+###########################################################
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_return_any = false
